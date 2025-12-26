@@ -1,24 +1,35 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+/**
+ * ROOT LAYOUT - Navigation Structure
+ * 
+ * This file sets up the app's navigation structure using Expo Router.
+ * It defines the navigation stack with two screens:
+ * - index: Home screen (Pokémon list)
+ * - details: Detail screen (Pokémon information)
+ */
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { Stack } from "expo-router";
+import React from "react";
 
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
-
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
+/**
+ * Root Layout Component
+ * Configures the navigation stack for the entire app
+ */
+export default function RootLayout(): React.ReactNode {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <Stack>
+      {/* Home Screen - Pokémon List */}
+      <Stack.Screen name="index" options={{ title: "Home" }} />
+
+      {/* Detail Screen - Pokémon Information */}
+      <Stack.Screen
+        name="details"
+        options={{
+          title: "Details",
+          headerBackButtonDisplayMode: "minimal", // Minimal back button styling
+          presentation: "modal",                   // Display as modal (slides up from bottom)
+        }}
+      />
+    </Stack>
   );
 }
+
